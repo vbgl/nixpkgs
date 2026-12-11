@@ -1,9 +1,8 @@
 {
   fetchurl,
-  rocq-core,
-  mkRocqDerivation,
+  coq,
+  mkCoqDerivation,
   mathcomp,
-  hierarchy-builder,
   stdlib,
   lib,
   version ? null,
@@ -39,13 +38,11 @@ let
       fetchTarball { url = "${prefix}archive/refs/heads/${rev}.tar.gz"; };
 in
 
-mkRocqDerivation {
+mkCoqDerivation {
   inherit namePrefix pname fetcher;
   owner = "jasmin-lang";
   repo = "coqword";
   useDune = true;
-
-  useCoq = true;
 
   releaseRev = v: "v${v}";
 
@@ -75,7 +72,7 @@ mkRocqDerivation {
     in
     with lib.versions;
     lib.switch
-      [ rocq-core.rocq-version mathcomp.version ]
+      [ coq.coq-version mathcomp.version ]
       [
         (case (range "8.19" "9.3") (isGe "2.4") "3.6")
         (case (range "8.16" "9.3") (isGe "2.0") "3.5")
@@ -85,9 +82,6 @@ mkRocqDerivation {
 
   propagatedBuildInputs = [
     mathcomp.algebra
-    hierarchy-builder
-    mathcomp.ssreflect
-    mathcomp.finite-group
     stdlib
   ];
 
