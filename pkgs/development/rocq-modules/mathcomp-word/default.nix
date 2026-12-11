@@ -3,6 +3,7 @@
   rocq-core,
   mkRocqDerivation,
   mathcomp,
+  hierarchy-builder,
   stdlib,
   lib,
   version ? null,
@@ -84,6 +85,7 @@ mkRocqDerivation {
 
   propagatedBuildInputs = [
     mathcomp.algebra
+    hierarchy-builder
     mathcomp.ssreflect
     mathcomp.finite-group
     stdlib
