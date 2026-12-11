@@ -1,12 +1,12 @@
 {
   lib,
-  mkCoqDerivation,
-  coq,
+  mkRocqDerivation,
+  rocq-core,
   stdlib,
   version ? null,
 }:
 
-mkCoqDerivation {
+mkRocqDerivation {
   pname = "coq-ext-lib";
   inherit version;
   defaultVersion =
@@ -14,7 +14,7 @@ mkCoqDerivation {
       case = case: out: { inherit case out; };
     in
     with lib.versions;
-    lib.switch coq.coq-version [
+    lib.switch rocq-core.rocq-version [
       (case (range "8.14" "9.3") "0.13.2")
       (case (range "8.11" "8.19") "0.12.0")
       (case (range "8.8" "8.16") "0.11.6")
@@ -47,6 +47,8 @@ mkCoqDerivation {
   releaseRev = v: "v${v}";
 
   propagatedBuildInputs = [ stdlib ];
+
+  useCoqifVersion = v: v != null && v != "dev";
 
   meta = {
     description = "Collection of theories and plugins that may be useful in other Coq developments";
