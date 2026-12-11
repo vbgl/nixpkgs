@@ -8,7 +8,6 @@
 
 mkRocqDerivation {
   pname = "coq-ext-lib";
-  namePrefix = [ ];
   inherit version;
   defaultVersion =
     let
@@ -50,7 +49,6 @@ mkRocqDerivation {
   propagatedBuildInputs = [ stdlib ];
 
   useCoqifVersion = v: v != null && v != "dev";
-  useDuneifVersion = v: v != null && (v == "dev" || lib.versions.isGe "0.12.2" v);
 
   meta = {
     description = "Collection of theories and plugins that may be useful in other Coq developments";
