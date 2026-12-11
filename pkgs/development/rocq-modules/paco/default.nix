@@ -1,12 +1,12 @@
 {
   lib,
-  mkCoqDerivation,
-  coq,
+  mkRocqDerivation,
+  rocq-core,
   stdlib,
   version ? null,
 }:
 
-mkCoqDerivation {
+mkRocqDerivation {
   pname = "paco";
   owner = "snu-sf";
   inherit version;
@@ -15,7 +15,7 @@ mkCoqDerivation {
       case = case: out: { inherit case out; };
     in
     with lib.versions;
-    lib.switch coq.coq-version [
+    lib.switch rocq-core.rocq-version [
       (case (range "8.14" "9.3") "4.2.3")
       (case (isEq "8.13") "4.2.2")
       (case (range "8.12" "8.17") "4.1.2")
@@ -36,8 +36,10 @@ mkCoqDerivation {
 
   preBuild = "cd src";
 
+  useCoq = true;
+
   installPhase = ''
-    COQLIB=$out/lib/coq/${coq.coq-version}/
+    COQLIB=$out/lib/coq/${rocq-core.rocq-version}/
     mkdir -p $COQLIB/user-contrib/Paco
     cp -pR *.vo $COQLIB/user-contrib/Paco
   '';
