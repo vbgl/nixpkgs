@@ -1,13 +1,13 @@
 {
   lib,
-  mkCoqDerivation,
-  coq,
+  mkRocqDerivation,
+  rocq-core,
   version ? null,
   paco,
   ExtLib,
 }:
 
-mkCoqDerivation {
+mkRocqDerivation {
   pname = "InteractionTrees";
   owner = "DeepSpec";
   inherit version;
@@ -16,7 +16,7 @@ mkCoqDerivation {
       case = case: out: { inherit case out; };
     in
     with lib.versions;
-    lib.switch coq.version [
+    lib.switch rocq-core.version [
       (case (range "8.14" "9.2") "5.2.1")
       (case (isEq "8.13") "5.2.0+20241009")
       (case (range "8.10" "8.16") "4.0.0")
@@ -35,6 +35,7 @@ mkCoqDerivation {
     ExtLib
     paco
   ];
+  useCoq = true;
   meta = {
     description = "Library for Representing Recursive and Impure Programs in Coq";
     maintainers = with lib.maintainers; [ larsr ];
