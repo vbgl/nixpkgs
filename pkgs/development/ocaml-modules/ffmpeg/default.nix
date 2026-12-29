@@ -1,6 +1,7 @@
 {
   buildDunePackage,
   callPackage,
+  dune-configurator,
   ffmpeg-base ? callPackage ./base.nix { },
   ffmpeg-avutil,
   ffmpeg-avcodec,
@@ -17,6 +18,8 @@ buildDunePackage {
   minimalOCamlVersion = "4.12";
 
   inherit (ffmpeg-base) version src;
+
+  buildInputs = [ dune-configurator ];
 
   propagatedBuildInputs = [
     ffmpeg-avutil
